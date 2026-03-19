@@ -1,18 +1,20 @@
 import { FormEvent, useState } from 'react';
 import styles from './PostComments.module.css';
 
-import Comment from '../../models/Comment';
+import CommentModel from '../../models/CommentModel';
 
-const Post = () => {
-    const [comments, setComments] = useState<Comment[]>([]);
+const PostComments = () => {
+    const [comments, setComments] = useState<CommentModel[]>([]);
     const [tempComment, setTempComment] = useState('');
 
     function handleAddComment(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        const newComment = new Comment(comments.length, tempComment);
-        setTempComment('');
-        setComments([...comments, newComment]);
-    }
+    event.preventDefault();
+
+    const newComment = new CommentModel(comments.length, tempComment);
+
+    setComments(prev => [...prev, newComment]);
+    setTempComment('');
+}
 
     return (
         <div>
@@ -35,4 +37,4 @@ const Post = () => {
     );
 }
 
-export default Post;
+export default PostComments;
